@@ -1,0 +1,46 @@
+.tabs {
+  display: inline-flex;
+  width: fit-content;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--color-border);
+  background: #050b07;
+}
+
+.tab {
+  padding: 8px 13px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--color-primary);
+}
+
+.active {
+  border-color: var(--color-border) !important;
+  background: rgb(0 255 65 / 9%) !important;
+  color: var(--color-primary) !important;
+  box-shadow: inset 0 0 12px rgb(0 255 65 / 5%) !important;
+}
+
+.tabs {
+  min-width: 0;
+  margin: 0;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

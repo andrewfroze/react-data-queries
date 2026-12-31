@@ -1,0 +1,142 @@
+.page {
+  width: 100%;
+  flex: 1;
+  padding: 28px 0 8px;
+  color: var(--color-primary);
+}
+
+.profile {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 34px);
+  border: 1px solid var(--color-border);
+  background: rgb(11 22 14 / 94%);
+  box-shadow: 0 0 28px rgb(0 255 65 / 5%);
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.avatar {
+  width: 104px;
+  height: 104px;
+  border: 2px solid var(--color-primary);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 20px rgb(0 255 65 / 15%);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.name {
+  margin: 7px 0;
+  font-size: clamp(26px, 4vw, 40px);
+  overflow-wrap: anywhere;
+}
+
+.fullName,
+.bio {
+  color: var(--color-text-secondary);
+}
+
+.fullName {
+  margin: 0;
+}
+
+.bio {
+  margin: 20px 0;
+  line-height: 1.6;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 22px 0;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px;
+  border: 1px solid var(--color-border);
+  background: rgb(5 8 7 / 45%);
+}
+
+.statValue {
+  color: var(--color-primary);
+  font-size: 21px;
+}
+
+.statLabel {
+  color: var(--color-muted);
+  font-size: 9px;
+}
+
+.metadata {
+  display: grid;
+  gap: 12px;
+  padding: 18px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.metadataItem {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12px;
+}
+
+.metadataItem > span {
+  min-width: 100px;
+  color: var(--color-muted);
+}
+
+.metadataItem strong,
+.metadataItem a {
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.githubLink {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--color-primary);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.githubLink:hover {
+  text-shadow: 0 0 10px var(--color-primary);
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding-top: 20px;
+  }
+
+  .identity {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .avatar {
+    width: 84px;
+    height: 84px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

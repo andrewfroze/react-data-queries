@@ -1,0 +1,33 @@
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 20px 0 8px;
+}
+
+.button {
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 10px rgb(0 255 65 / 12%);
+}
+
+.button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pageText {
+  color: var(--color-muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+}

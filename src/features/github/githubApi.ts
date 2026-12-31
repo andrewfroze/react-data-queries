@@ -3,6 +3,17 @@ import type { Repository } from './models/Repository';
 import type { PublicUser, SimpleUser } from './models/User';
 import type { SearchResponse } from './models/SearchResponse.ts';
 
+export interface RepositoryQueryArgs {
+  owner: string;
+  repo: string;
+}
+
+export interface SearchQueryArgs {
+  query: string;
+  page: number;
+  perPage: number;
+}
+
 export const githubApi = createApi({
   reducerPath: 'githubApi',
 
@@ -21,17 +32,21 @@ export const githubApi = createApi({
       query: (username: string) => `/users/${username}/repos`,
     }),
 
-    searchUsers: builder.query<SearchResponse<SimpleUser>, string>({
+    getRepository: builder.query<Repository, RepositoryQueryArgs>({
+      query: ({ owner, repo }) => `/repos/${owner}/${repo}`,
+    }),
+
+    searchUsers: builder.query<SearchResponse<SimpleUser>, SearchQueryArgs>({
       query: (searchQuery) => ({
         url: '/search/users',
-        params: { q: searchQuery },
+        params: { q: searchQuery.query, page: searchQuery.page, per_page: searchQuery.perPage },
       }),
     }),
 
-    searchRepositories: builder.query<SearchResponse<Repository>, string>({
+    searchRepositories: builder.query<SearchResponse<Repository>, SearchQueryArgs>({
       query: (searchQuery) => ({
         url: '/search/repositories',
-        params: { q: searchQuery },
+        params: { q: searchQuery.query, page: searchQuery.page, per_page: searchQuery.perPage },
       }),
     }),
   }),

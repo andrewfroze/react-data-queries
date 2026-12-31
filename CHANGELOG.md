@@ -46,4 +46,44 @@
 - **Options considered:** Define separate search endpoints for users and repositories alongside `getUser` for user details and `getRepos` for a user's repositories; align the endpoints with the search and detail requirements in `docs/TASK.md` and the RTK Query patterns in `docs/queries.md` → _RTK Query Quick Start_.
 - **Decision & justification:** Added two search endpoints because the task requires searching users and repositories. `getUser` supports opening a user detail view, and `getRepos` supports viewing that user's repositories.
 - **Concepts explained:** GitHub search responses use a wrapper with `total_count`, `incomplete_results`, and an `items` array.
-- **TODO:** Continue with the UI search and pagination behavior in Feature 3.
+- **TODO:** Feature 3 page integration status is recorded below.
+
+## 2026-12-30 — Feature 3 page integration draft
+
+- **Did:** Added search and results pages with RTK Query hooks, pagination controls, and user and repository detail pages. Vite production build, TypeScript checking, Oxlint, and Oxfmt pass after updating the TypeScript path alias without `baseUrl`.
+- **Options considered:** The current code uses React Router for navigation and calls `refetch` for the refresh control; the router and refresh decisions still need discussion.
+- **Decision & justification:** Router and refresh decisions were logged below.
+- **Concepts explained:** Search requests include query, page, and page size in their RTK Query arguments, so each combination has its own cache identity.
+- **TODO:** Add and verify the planned in-app back button.
+
+## 2026-12-30 — Router choice
+
+- **Did:** Selected React Router for navigation; routes are implemented in `src/app/router/router.tsx`.
+- **Options considered:** React Router, TanStack Router, or no router, weighing detail-view and cache-reuse needs, setup cost, existing routing familiarity, and fit with the rest of the stack; read `docs/router.md`.
+- **Decision & justification:** Chose React Router because it is simple to implement for a simple application.
+- **Concepts explained:** A router maps URLs to views and supports navigation between them.
+- **TODO:** Add and verify the planned in-app back button.
+
+## 2026-12-30 — Manual refresh approach
+
+- **Did:** Selected `refetch` for the manual refresh control; the current results view calls the active query's `refetch` function.
+- **Options considered:** Refetch the current query or invalidate a set of cached entries, weighing which data should be fetched again; read the RTK Query invalidation documentation linked from `docs/queries.md` and the FAQ in `docs/TASK.md`.
+- **Decision & justification:** Chose `refetch` because we need to update the data already received, rather than just invalidate it.
+- **Concepts explained:** `refetch` requests the current query again; invalidation changes cache validity and affects future or active subscribed queries according to the query library's behavior.
+- **TODO:** Keep the refresh behavior aligned with the selected cache invalidation strategy.
+
+## 2026-12-30 — Start page and background audio draft
+
+- **Did:** Added a `StartPage` component and a looping background audio module triggered by the Connect button. The root route renders `ExplorerPage`, which conditionally renders `StartPage` while disconnected.
+- **Options considered:** Place the start page at the initial route and navigate from it to the explorer, or keep the explorer as the initial route and expose the start page separately; weigh the intended first screen and direct-link behavior; read `docs/router.md` → _Routing_ and _Navigating_.
+- **Decision & justification:** Start-screen route decision logged below.
+- **Concepts explained:** Audio playback is initiated by the button click in the current implementation.
+- **TODO:** Add and verify the planned in-app back button.
+
+## 2026-12-30 — Start screen route flow
+
+- **Did:** Kept the start screen and Explorer on the root route; `ExplorerPage` renders one or the other based on the Redux `connected` state.
+- **Options considered:** Put the start screen at the initial route and switch to Explorer after Connect, or keep Explorer as the initial route and expose the start screen separately; weighed the intended first screen and direct-link behavior; read `docs/router.md` → _Routing_ and _Navigating_.
+- **Decision & justification:** Chose one root route and state-based screen switching: the start screen should be on the same route as the Explorer, with the page swapped based on state.
+- **Concepts explained:** Route identity can stay the same while application state determines which screen is rendered there.
+- **TODO:** Add the planned in-app back button when ready.

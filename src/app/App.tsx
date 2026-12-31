@@ -1,4 +1,7 @@
 import { StoreProvider } from './providers/StoreProvider.tsx';
+import { RouterProvider } from 'react-router-dom';
+import { router } from '@/app/router/router.tsx';
+import '@/shared/styles/globals.css';
 
 /**
  * Placeholder starting point.
@@ -11,14 +14,7 @@ import { StoreProvider } from './providers/StoreProvider.tsx';
 export function App() {
   return (
     <StoreProvider>
-      <main>
-        <h1>GitHub Explorer — start here</h1>
-        <p>
-          Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-          assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-          <code>CHANGELOG.md</code>.
-        </p>
-      </main>
+      <RouterProvider router={router} />
     </StoreProvider>
   );
 }

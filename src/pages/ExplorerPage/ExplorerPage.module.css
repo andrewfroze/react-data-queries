@@ -1,0 +1,118 @@
+.page {
+  width: 100%;
+  flex: 1;
+  color: var(--color-primary);
+}
+
+.eyebrow {
+  margin: 0 0 9px;
+  color: var(--color-muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(34px, 5.5vw, 62px);
+  line-height: 1.08;
+  letter-spacing: -2.5px;
+}
+
+.title span {
+  color: var(--color-primary);
+  text-shadow: 0 0 18px rgb(0 255 65 / 25%);
+}
+
+.description {
+  max-width: 500px;
+  margin: 12px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.searchPanel {
+  display: grid;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--color-border);
+  background: rgb(11 22 14 / 94%);
+  box-shadow: 0 0 24px rgb(0 255 65 / 4%);
+}
+
+.searchHint {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.page :global(button:not([class*='button'])) {
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  background: #08110b;
+  color: var(--color-primary);
+  font-size: 10px;
+  letter-spacing: 0.7px;
+  cursor: pointer;
+}
+
+.page :global(button:not([class*='button']):hover:not(:disabled)) {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 10px rgb(0 255 65 / 12%);
+}
+
+.page :global(button:disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.syncStatus {
+  color: var(--color-primary);
+  font-size: 11px;
+  animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (min-width: 900px) and (min-height: 700px) {
+  .page {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .resultsSection {
+    padding-top: 20px;
+  }
+}
+@media (max-width: 600px) {
+  .title {
+    letter-spacing: -1px;
+  }
+
+  .searchPanel {
+    padding: 13px;
+  }
+
+  .sectionHeader {
+    align-items: flex-start;
+  }
+}
