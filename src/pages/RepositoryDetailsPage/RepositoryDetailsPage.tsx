@@ -6,6 +6,8 @@ import { Loader } from '@/shared/ui/Loader/Loader';
 import { ErrorMessage } from '@/shared/ui/ErrorMessage/ErrorMessage';
 
 import styles from './RepositoryDetailsPage.module.css';
+import { DetailsBasePage } from '@/pages/DetailsBasePage/DetailsBasePage.tsx';
+import { getPollingInterval } from '@/shared/utils/envVariables.ts';
 
 export const RepositoryDetailsPage = () => {
   const { owner, repo } = useParams<{ owner: string; repo: string }>();
@@ -16,7 +18,7 @@ export const RepositoryDetailsPage = () => {
     refetch,
   } = githubApi.useGetRepositoryQuery(
     { owner: owner ?? '', repo: repo ?? '' },
-    { skip: !owner || !repo },
+    { skip: !owner || !repo, pollingInterval: getPollingInterval() },
   );
 
   if (!owner || !repo) return <PageMessage message="Repository identifier is missing." />;
@@ -54,22 +56,29 @@ interface RepositoryDetailsProps {
   repository: Repository;
 }
 
-const RepositoryDetails = ({ repository }: RepositoryDetailsProps) => (
-  <main className={styles.page}>
-    <section className={styles.repository}>
-      <p className={styles.eyebrow}>REPOSITORY DATABASE // DETECTED</p>
-      <h1 className={styles.title}>{repository.name}</h1>
-      <RepositoryOwner repository={repository} />
-      <p className={styles.description}>{repository.description ?? 'No description provided.'}</p>
-      <RepositoryStats repository={repository} />
-      <RepositoryMetadata repository={repository} />
-      <RepositoryTopics topics={repository.topics} />
-      <a href={repository.html_url} className={styles.githubLink} target="_blank" rel="noreferrer">
-        OPEN ON GITHUB ↗
-      </a>
-    </section>
-  </main>
-);
+const RepositoryDetails = ({ repository }: RepositoryDetailsProps) => {
+  return (
+    <DetailsBasePage>
+      <section className={styles.repository}>
+        <p className={styles.eyebrow}>REPOSITORY DATABASE // DETECTED</p>
+        <h1 className={styles.title}>{repository.name}</h1>
+        <RepositoryOwner repository={repository} />
+        <p className={styles.description}>{repository.description ?? 'No description provided.'}</p>
+        <RepositoryStats repository={repository} />
+        <RepositoryMetadata repository={repository} />
+        <RepositoryTopics topics={repository.topics} />
+        <a
+          href={repository.html_url}
+          className={styles.githubLink}
+          target="_blank"
+          rel="noreferrer"
+        >
+          OPEN ON GITHUB ↗
+        </a>
+      </section>
+    </DetailsBasePage>
+  );
+};
 
 const RepositoryOwner = ({ repository }: RepositoryDetailsProps) => (
   <Link to={`/users/${repository.owner.login}`} className={styles.owner}>

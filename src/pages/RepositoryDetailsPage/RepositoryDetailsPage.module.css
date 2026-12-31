@@ -4,6 +4,7 @@
   padding: 28px 0 8px;
   color: var(--color-primary);
 }
+
 .repository {
   max-width: 900px;
   margin: 0 auto;
@@ -12,17 +13,20 @@
   background: rgb(11 22 14 / 94%);
   box-shadow: 0 0 28px rgb(0 255 65 / 5%);
 }
+
 .eyebrow {
   margin: 0;
   color: var(--color-muted);
   font-size: 10px;
   letter-spacing: 2px;
 }
+
 .title {
   margin: 12px 0;
   font-size: clamp(28px, 5vw, 46px);
   overflow-wrap: anywhere;
 }
+
 .owner {
   display: inline-flex;
   align-items: center;
@@ -31,22 +35,26 @@
   font-size: 12px;
   text-decoration: none;
 }
+
 .ownerAvatar {
   width: 30px;
   height: 30px;
   border-radius: 50%;
 }
+
 .description {
   margin: 20px 0;
   color: var(--color-text-secondary);
   line-height: 1.6;
 }
+
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 10px;
   margin: 22px 0;
 }
+
 .stat {
   display: flex;
   flex-direction: column;
@@ -55,26 +63,31 @@
   border: 1px solid var(--color-border);
   background: rgb(5 8 7 / 45%);
 }
+
 .statValue {
   color: var(--color-primary);
   font-size: 21px;
 }
+
 .statLabel {
   color: var(--color-muted);
   font-size: 9px;
 }
+
 .metadata {
   display: grid;
   gap: 12px;
   padding: 18px 0;
   border-top: 1px solid var(--color-border);
 }
+
 .metadataItem {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
   font-size: 12px;
 }
+
 .metadataItem span {
   min-width: 120px;
   color: var(--color-muted);

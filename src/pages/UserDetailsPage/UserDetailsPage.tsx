@@ -6,6 +6,8 @@ import { Loader } from '@/shared/ui/Loader/Loader';
 import { ErrorMessage } from '@/shared/ui/ErrorMessage/ErrorMessage';
 
 import styles from './UserDetailsPage.module.css';
+import { DetailsBasePage } from '@/pages/DetailsBasePage/DetailsBasePage';
+import { getPollingInterval } from '@/shared/utils/envVariables';
 
 export const UserDetailsPage = () => {
   const { username } = useParams<{ username: string }>();
@@ -14,7 +16,10 @@ export const UserDetailsPage = () => {
     isLoading,
     isError,
     refetch,
-  } = githubApi.useGetUserQuery(username ?? '', { skip: !username });
+  } = githubApi.useGetUserQuery(username ?? '', {
+    skip: !username,
+    pollingInterval: getPollingInterval(),
+  });
 
   if (!username) return <PageMessage message="Username is missing from the URL." />;
   if (isLoading) return <PageLoader />;
@@ -46,19 +51,21 @@ interface UserProfileProps {
   user: PublicUser;
 }
 
-const UserProfile = ({ user }: UserProfileProps) => (
-  <main className={styles.page}>
-    <section className={styles.profile}>
-      <UserIdentity user={user} />
-      {user.bio && <p className={styles.bio}>{user.bio}</p>}
-      <UserStats user={user} />
-      <UserMetadata user={user} />
-      <a className={styles.githubLink} href={user.html_url} target="_blank" rel="noreferrer">
-        OPEN GITHUB PROFILE ↗
-      </a>
-    </section>
-  </main>
-);
+const UserProfile = ({ user }: UserProfileProps) => {
+  return (
+    <DetailsBasePage>
+      <section className={styles.profile}>
+        <UserIdentity user={user} />
+        {user.bio && <p className={styles.bio}>{user.bio}</p>}
+        <UserStats user={user} />
+        <UserMetadata user={user} />
+        <a className={styles.githubLink} href={user.html_url} target="_blank" rel="noreferrer">
+          OPEN GITHUB PROFILE ↗
+        </a>
+      </section>
+    </DetailsBasePage>
+  );
+};
 
 const UserIdentity = ({ user }: UserProfileProps) => (
   <div className={styles.identity}>

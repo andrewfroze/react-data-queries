@@ -22,6 +22,7 @@ export const githubApi = createApi({
   }),
 
   keepUnusedDataFor: Number(import.meta.env.VITE_CACHE_TIMEOUT) || 60,
+  refetchOnMountOrArgChange: Number(import.meta.env.VITE_REFETCH_TIMEOUT) || 180,
 
   endpoints: (builder) => ({
     getUser: builder.query<PublicUser, string>({

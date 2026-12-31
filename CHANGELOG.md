@@ -87,3 +87,19 @@
 - **Decision & justification:** Chose one root route and state-based screen switching: the start screen should be on the same route as the Explorer, with the page swapped based on state.
 - **Concepts explained:** Route identity can stay the same while application state determines which screen is rendered there.
 - **TODO:** Add the planned in-app back button when ready.
+
+## 2026-12-30 — Query freshness threshold
+
+- **Did:** Added `refetchOnMountOrArgChange` to the RTK Query API configuration with a 180-second threshold from `VITE_REFETCH_TIMEOUT` (fallback: 180 seconds).
+- **Options considered:** Refetch on mount or argument change, use a time-based `pollingInterval` while subscribed, or refetch on focus/reconnect; weigh the event that should trigger a request, freshness needs, and request frequency; read `docs/queries.md` → _RTK Query Cache Behavior_, the RTK Query Request Behavior docs, and the Polling docs.
+- **Decision & justification:** Chose a three-minute mount/argument-change freshness threshold so data can be refreshed when it may have become stale.
+- **Concepts explained:** The numeric `refetchOnMountOrArgChange` threshold is checked when the query mounts or its argument changes; it does not schedule a request while a hook remains mounted. `pollingInterval` is a separate per-subscription timed option.
+- **TODO:** `VITE_REFETCH_TIMEOUT=180` is now present in `.env.example`; polling decision is logged below.
+
+## 2026-12-30 — Detail-page polling interval
+
+- **Did:** Added a shared `VITE_POLLING_INTERVAL` setting and applied it to the user and repository detail query hooks; `.env.example` sets it to `300000` milliseconds. TypeScript checking, Oxlint, and the Vite production build pass; Oxfmt still reports one file.
+- **Options considered:** Choose a polling interval for detail queries and weigh desired freshness against request volume and the GitHub unauthenticated rate limit.
+- **Decision & justification:** Chose five minutes for both detail pages to leave a large margin under the request limit.
+- **Concepts explained:** `pollingInterval` is measured in milliseconds and runs while the query has an active subscription.
+- **TODO:** Change the missing-env fallback from 60000 to the chosen 300000 milliseconds and format `RepositoryDetailsPage.tsx`.
