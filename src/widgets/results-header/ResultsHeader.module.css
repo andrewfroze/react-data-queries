@@ -1,0 +1,46 @@
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-block: 14px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.eyebrow {
+  margin: 0 0 9px;
+  color: var(--color-muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.sectionHeader :global(button:not([class*='button'])) {
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  background: #08110b;
+  color: var(--color-primary);
+  font-size: 10px;
+  letter-spacing: 0.7px;
+  cursor: pointer;
+}
+
+.sectionHeader :global(button:not([class*='button']):hover:not(:disabled)) {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 10px rgb(0 255 65 / 12%);
+}
+
+.sectionHeader :global(button:disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.syncStatus {
+  color: var(--color-primary);
+  font-size: 11px;
+  animation: pulse 1.2s infinite;
+}

@@ -22,7 +22,8 @@ export interface ExplorerResultsProps {
 }
 
 export interface ResultsHeaderProps {
-  query: string;
+  title: string;
+  isRefreshable: boolean;
   isFetching: boolean;
   onRefresh: () => void;
 }

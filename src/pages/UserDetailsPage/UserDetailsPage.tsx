@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom';
+import { useParams, useSearchParams } from 'react-router-dom';
 
 import { githubApi } from '@/features/github/githubApi';
 import type { PublicUser } from '@/features/github/models/User';
@@ -8,8 +8,15 @@ import { ErrorMessage } from '@/shared/ui/ErrorMessage/ErrorMessage';
 import styles from './UserDetailsPage.module.css';
 import { DetailsBasePage } from '@/pages/DetailsBasePage/DetailsBasePage';
 import { getPollingInterval } from '@/shared/utils/envVariables';
+import { RepositoryList } from '@/entities/repository/ui/RepositoryList/RepositoryList.tsx';
+import { Pagination } from '@/features/github-search/ui/Pagination/Pagination.tsx';
+import { useAppSelector } from '@/app/store/hooks.ts';
+import { selectConnected } from '@/app/store/selectors.ts';
+import { StartPage } from '@/pages/StartPage/StartPage.tsx';
+import { ResultsHeader } from '@/widgets/results-header/ResultsHeader.tsx';
 
 export const UserDetailsPage = () => {
+  const connected = useAppSelector(selectConnected);
   const { username } = useParams<{ username: string }>();
   const {
     data: user,
@@ -17,9 +24,13 @@ export const UserDetailsPage = () => {
     isError,
     refetch,
   } = githubApi.useGetUserQuery(username ?? '', {
-    skip: !username,
+    skip: !connected || !username,
     pollingInterval: getPollingInterval(),
   });
+
+  if (!connected) {
+    return <StartPage />;
+  }
 
   if (!username) return <PageMessage message="Username is missing from the URL." />;
   if (isLoading) return <PageLoader />;
@@ -52,6 +63,24 @@ interface UserProfileProps {
 }
 
 const UserProfile = ({ user }: UserProfileProps) => {
+  const [searchParams] = useSearchParams();
+  const page = Number(searchParams.get('page')) || 1;
+  const perPage = 12;
+
+  const {
+    data: repositories,
+    isLoading,
+    isFetching,
+    isError,
+    refetch,
+  } = githubApi.useGetReposQuery(
+    { username: user.login, page, perPage },
+    {
+      pollingInterval: getPollingInterval(),
+    },
+  );
+  const totalPages = repositories ? Math.ceil(user.public_repos / perPage) : 1;
+
   return (
     <DetailsBasePage>
       <section className={styles.profile}>
@@ -63,6 +92,23 @@ const UserProfile = ({ user }: UserProfileProps) => {
           OPEN GITHUB PROFILE ↗
         </a>
       </section>
+      {isLoading && <Loader message="LOADING REPOSITORIES" />}
+      {isError && <ErrorMessage message="Unable to load repositories." onRetry={refetch} />}
+      {repositories &&
+        (repositories.length > 0 ? (
+          <>
+            <ResultsHeader
+              title="REPOSITORIES"
+              isRefreshable={true}
+              isFetching={isFetching}
+              onRefresh={refetch}
+            />
+            <RepositoryList repositories={repositories} />
+            <Pagination currentPage={page} totalPages={totalPages} />
+          </>
+        ) : (
+          <PageMessage message="User has no public repositories." />
+        ))}
     </DetailsBasePage>
   );
 };

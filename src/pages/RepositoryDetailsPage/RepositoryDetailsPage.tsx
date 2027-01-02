@@ -8,8 +8,12 @@ import { ErrorMessage } from '@/shared/ui/ErrorMessage/ErrorMessage';
 import styles from './RepositoryDetailsPage.module.css';
 import { DetailsBasePage } from '@/pages/DetailsBasePage/DetailsBasePage.tsx';
 import { getPollingInterval } from '@/shared/utils/envVariables.ts';
+import { useAppSelector } from '@/app/store/hooks.ts';
+import { selectConnected } from '@/app/store/selectors.ts';
+import { StartPage } from '@/pages/StartPage/StartPage.tsx';
 
 export const RepositoryDetailsPage = () => {
+  const connected = useAppSelector(selectConnected);
   const { owner, repo } = useParams<{ owner: string; repo: string }>();
   const {
     data: repository,
@@ -18,18 +22,17 @@ export const RepositoryDetailsPage = () => {
     refetch,
   } = githubApi.useGetRepositoryQuery(
     { owner: owner ?? '', repo: repo ?? '' },
-    { skip: !owner || !repo, pollingInterval: getPollingInterval() },
+    { skip: !connected || !owner || !repo, pollingInterval: getPollingInterval() },
   );
+
+  if (!connected) {
+    return <StartPage />;
+  }
 
   if (!owner || !repo) return <PageMessage message="Repository identifier is missing." />;
   if (isLoading) return <PageLoader />;
   if (isError || !repository) {
-    return (
-      <PageMessage
-        message="Unable to load repository information."
-        onRetry={() => void refetch()}
-      />
-    );
+    return <PageMessage message="Unable to load repository information." onRetry={refetch} />;
   }
 
   return <RepositoryDetails repository={repository} />;

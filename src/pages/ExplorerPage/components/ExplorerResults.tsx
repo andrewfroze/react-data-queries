@@ -1,4 +1,4 @@
-import { ResultsHeader } from '@/pages/ExplorerPage/components/ResultsHeader';
+import { ResultsHeader } from '@/widgets/results-header/ResultsHeader.tsx';
 import { ResultsContent } from '@/pages/ExplorerPage/components/ResultsContent';
 import type { ExplorerResultsProps } from '@/pages/ExplorerPage/components/types';
 
@@ -10,7 +10,8 @@ export const ExplorerResults = (props: ExplorerResultsProps) => {
   return (
     <section className={styles.resultsSection}>
       <ResultsHeader
-        query={props.query}
+        title="SEARCH RESULTS"
+        isRefreshable={!!props.query}
         isFetching={props.queries.activeQuery.isFetching}
         onRefresh={handleRefresh}
       />

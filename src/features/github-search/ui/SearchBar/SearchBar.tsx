@@ -1,6 +1,7 @@
 import { useState, type SubmitEvent, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import styles from './SearchBar.module.css';
+import { Loader } from '@/shared/ui/Loader/Loader.tsx';
 
 interface SearchBarProps {
   isLoading?: boolean;
@@ -38,7 +39,7 @@ export const SearchBar = ({ isLoading = false }: SearchBarProps) => {
         aria-label="Search GitHub"
       />
       <button className={styles.button} type="submit" disabled={!value.trim() || isLoading}>
-        {isLoading ? 'SEARCHING...' : 'SEARCH'}
+        {isLoading ? <Loader message="SEARCHING" /> : 'SEARCH'}
       </button>
     </form>
   );

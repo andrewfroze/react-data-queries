@@ -121,3 +121,12 @@
 - **Concepts explained:** Search mode is part of route state, so query selection can derive directly from URL parameters.
 - **Skills used:** /review
 - **TODO:** Rewrite the stale smoke test later.
+
+## 2026-12-30 — User repository list review
+
+- **Did:** Reviewed the user-detail repository query, pagination, refresh control, and repository-card navigation. TypeScript, Oxlint, and Vite production build pass; unit tests were not run because the existing smoke test remains deferred. Confirmed the empty-repository message is gated on a received repository result, and `DetailsBasePage` uses a `section` wrapper. Oxfmt reports three files.
+- **Options considered:** Review of the current implementation; no new design choice was introduced.
+- **Decision & justification:** No new decision in this review; the list uses the previously chosen `getRepos` RTK Query endpoint.
+- **Concepts explained:** `isLoading` covers the initial request, while `isFetching` also covers background polling and refetches.
+- **Skills used:** /review
+- **TODO:** Format `githubApi.ts`, `RepositoryDetailsPage.tsx`, and `UserDetailsPage.tsx`.

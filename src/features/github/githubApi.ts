@@ -29,8 +29,9 @@ export const githubApi = createApi({
       query: (username: string) => `/users/${username}`,
     }),
 
-    getRepos: builder.query<Repository[], string>({
-      query: (username: string) => `/users/${username}/repos`,
+    getRepos: builder.query<Repository[], { username: string; page: number; perPage: number }>({
+      query: ({ username, page, perPage }) =>
+        `/users/${username}/repos?page=${page}&per_page=${perPage}`,
     }),
 
     getRepository: builder.query<Repository, RepositoryQueryArgs>({

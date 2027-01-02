@@ -6,7 +6,7 @@ interface DetailsBasePageProps {
 }
 
 export const DetailsBasePage = ({ children }: DetailsBasePageProps) => (
-  <main className={styles.page}>
+  <section className={styles.page}>
     <Button
       className={styles.backButton}
       onClick={() => {
@@ -16,5 +16,5 @@ export const DetailsBasePage = ({ children }: DetailsBasePageProps) => (
       {'<'}
     </Button>
     {children}
-  </main>
+  </section>
 );
