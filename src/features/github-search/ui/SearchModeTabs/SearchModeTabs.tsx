@@ -1,20 +1,14 @@
 import { useSearchParams } from 'react-router-dom';
-import { setSearchMode } from '@/app/store/slices/uiSlice';
 import type { SearchMode } from '@/features/github-search/model/types';
-import { selectSearchMode } from '@/app/store/selectors';
-import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
 import styles from './SearchModeTabs.module.css';
 
 export type { SearchMode } from '@/features/github-search/model/types';
 
 export const SearchModeTabs = () => {
-  const mode = useAppSelector(selectSearchMode);
-  const dispatch = useAppDispatch();
   const [searchParams, setSearchParams] = useSearchParams();
+  const mode = searchParams.get('type') === 'users' ? 'users' : 'repositories';
 
   const handleModeChange = (nextMode: SearchMode) => {
-    dispatch(setSearchMode(nextMode));
-
     const nextParams = new URLSearchParams(searchParams);
     nextParams.delete('page');
     if (nextParams.has('q')) nextParams.set('page', '1');

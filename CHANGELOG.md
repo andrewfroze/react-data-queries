@@ -103,3 +103,21 @@
 - **Decision & justification:** Chose five minutes for both detail pages to leave a large margin under the request limit.
 - **Concepts explained:** `pollingInterval` is measured in milliseconds and runs while the query has an active subscription.
 - **TODO:** Change the missing-env fallback from 60000 to the chosen 300000 milliseconds and format `RepositoryDetailsPage.tsx`.
+
+## 2026-12-30 — Features 1–7 readiness review
+
+- **Did:** Reviewed Features 1–7 against `docs/TASK.md` and ran TypeScript, Oxfmt, Oxlint, Vite production build, and the existing Vitest suite. TypeScript, Oxfmt, Oxlint, and Vite build pass; the existing `App.test.tsx` smoke test fails because the initial page now shows `CONNECT` rather than the old heading.
+- **Options considered:** Readiness review only; no implementation option was selected in this step.
+- **Decision & justification:** Unresolved — not the student's call — this review reports current readiness and asks which finding to address first.
+- **Concepts explained:** API cache reuse is bounded by `keepUnusedDataFor`; mode selection currently comes from Redux and is synchronized from URL search params in an effect.
+- **Skills used:** /review
+- **TODO:** Refresh the smoke test later; check cache-retention versus freshness threshold and polling fallback.
+
+## 2026-12-30 — Search mode URL source review
+
+- **Did:** Confirmed search mode is derived from URL parameters in both the Explorer query model and mode tabs; Redux no longer stores a duplicate `searchMode`. TypeScript, Oxfmt, Oxlint, and Vite build pass after formatting `ExplorerPageContent.tsx`. The stale App smoke test remains deferred by the student.
+- **Options considered:** Keep search mode in Redux and synchronize it with the URL, or derive it from the URL; weigh deep-link/back-navigation behavior and avoiding duplicate state; read `docs/router.md` → _URL values_ and `docs/queries.md` → _RTK Query queries_.
+- **Decision & justification:** Chose the URL as the only source of search mode so there is one source of truth.
+- **Concepts explained:** Search mode is part of route state, so query selection can derive directly from URL parameters.
+- **Skills used:** /review
+- **TODO:** Rewrite the stale smoke test later.

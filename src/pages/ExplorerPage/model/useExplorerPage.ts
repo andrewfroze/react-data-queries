@@ -18,6 +18,7 @@ export const useExplorerRoute = () => {
   return {
     query: searchParams.get('q') ?? '',
     page: getPage(searchParams),
+    mode: getSearchMode(searchParams),
   };
 };
 
