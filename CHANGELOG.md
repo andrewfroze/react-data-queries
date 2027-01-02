@@ -130,3 +130,51 @@
 - **Concepts explained:** `isLoading` covers the initial request, while `isFetching` also covers background polling and refetches.
 - **Skills used:** /review
 - **TODO:** Format `githubApi.ts`, `RepositoryDetailsPage.tsx`, and `UserDetailsPage.tsx`.
+
+## 2026-12-30 — Component file organization
+
+- **Did:** Chose a one-component-per-file organization for files that currently define several components; no source code was changed in this review.
+- **Options considered:** Keep closely related helper components beside their page component, or move every component to its own file; weigh readability against the extra files and imports; inspected component declarations across `src/**/*.tsx`.
+- **Decision & justification:** Chose one file per component because it should improve readability.
+- **Concepts explained:** Moving components between files changes module boundaries and imports without needing to change render behavior.
+- **TODO:** Choose the first page file to split and move its components in a small, reviewable step.
+
+## 2026-12-30 — Note
+
+Student asked for all multi-component files to be split in one pass; assistant declined the broad refactor and continued with an inventory and coaching plan.
+
+## 2026-12-30 — Note
+
+Student asked for the complete physical component split to be done in one pass; assistant declined the bulk refactor and offered one component at a time with review.
+
+## 2026-12-30 — Extract UserDetailsPage loader
+
+- **Did:** Moved `PageLoader` into its own file beside `UserDetailsPage.tsx`; render behavior is unchanged.
+- **Options considered:** Start with `PageLoader`, `PageMessage`, or a user profile subcomponent, weighing dependency count and how much shared typing each move requires.
+- **Decision & justification:** Chose `PageLoader` first because it has the fewest dependencies.
+- **Concepts explained:** A file-local component can be exported from a neighboring module and imported by its parent without changing its JSX behavior.
+- **TODO:** Continue splitting the remaining `UserDetailsPage` components in small steps.
+
+## 2026-12-30 — Move UserDetailsPage components into components folder
+
+- **Did:** Chose `src/pages/UserDetailsPage/components/` for extracted components and selected `PageMessage` as the next component to move after `PageLoader`.
+- **Options considered:** Keep extracted components beside the page module or group them in a nearby `components` folder; weigh visual grouping and import clarity. For sequencing, continue in source order after `PageLoader`.
+- **Decision & justification:** Chose the nearby `components` folder as requested, and moved to `PageMessage` next in source order.
+- **Concepts explained:** The component and its props type can move together while the parent imports the exported component.
+- **TODO:** Continue splitting remaining components in small steps.
+
+## 2026-12-30 — Extract user profile Stat component
+
+- **Did:** Moved the `Stat` component and its props type into `src/pages/UserDetailsPage/components/Stat.tsx`; rendering and styles are unchanged.
+- **Options considered:** Continue with a leaf helper or move the parent profile component first; weigh dependency count and whether the parent can import the extracted child.
+- **Decision & justification:** Continued with the low-dependency-first sequence based on the student's stated preference for minimal dependencies.
+- **Concepts explained:** The extracted component imports the existing page CSS module and receives the same label/value props.
+- **TODO:** Continue splitting the remaining `UserDetailsPage` components.
+
+## 2026-12-30 — Extract UserStats component
+
+- **Did:** Moved `UserStats` and its `PublicUser` prop type into `src/pages/UserDetailsPage/components/UserStats.tsx`; it now imports the extracted `Stat` component.
+- **Options considered:** Keep `UserStats` beside the page or place it beside other extracted profile components; weigh readability and dependency clarity.
+- **Decision & justification:** Continued the student's one-component-per-file organization in the nearby `components` folder.
+- **Concepts explained:** A parent component can compose a child imported from a sibling module without changing the child’s props or render behavior.
+- **TODO:** Continue splitting the remaining `UserDetailsPage` components.
