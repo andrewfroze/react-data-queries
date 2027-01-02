@@ -98,18 +98,18 @@
 
 ## 2026-12-30 — Detail-page polling interval
 
-- **Did:** Added a shared `VITE_POLLING_INTERVAL` setting and applied it to the user and repository detail query hooks; `.env.example` sets it to `300000` milliseconds. TypeScript checking, Oxlint, and the Vite production build pass; Oxfmt still reports one file.
+- **Did:** Added a shared `VITE_POLLING_INTERVAL` setting and applied it to the user and repository detail query hooks; `.env.example` and the fallback both set it to `300000` milliseconds. TypeScript, Oxfmt, and Oxlint pass.
 - **Options considered:** Choose a polling interval for detail queries and weigh desired freshness against request volume and the GitHub unauthenticated rate limit.
 - **Decision & justification:** Chose five minutes for both detail pages to leave a large margin under the request limit.
 - **Concepts explained:** `pollingInterval` is measured in milliseconds and runs while the query has an active subscription.
-- **TODO:** Change the missing-env fallback from 60000 to the chosen 300000 milliseconds and format `RepositoryDetailsPage.tsx`.
+- **TODO:** None for this interval setting.
 
 ## 2026-12-30 — Features 1–7 readiness review
 
 - **Did:** Reviewed Features 1–7 against `docs/TASK.md` and ran TypeScript, Oxfmt, Oxlint, Vite production build, and the existing Vitest suite. TypeScript, Oxfmt, Oxlint, and Vite build pass; the existing `App.test.tsx` smoke test fails because the initial page now shows `CONNECT` rather than the old heading.
 - **Options considered:** Readiness review only; no implementation option was selected in this step.
 - **Decision & justification:** Unresolved — not the student's call — this review reports current readiness and asks which finding to address first.
-- **Concepts explained:** API cache reuse is bounded by `keepUnusedDataFor`; mode selection currently comes from Redux and is synchronized from URL search params in an effect.
+- **Concepts explained:** `keepUnusedDataFor` starts its removal timer after the last subscriber leaves; numeric `refetchOnMountOrArgChange` checks cached-data age when a query mounts or its arguments change. This corrects the earlier overgeneralized review note.
 - **Skills used:** /review
 - **TODO:** Refresh the smoke test later; check cache-retention versus freshness threshold and polling fallback.
 
