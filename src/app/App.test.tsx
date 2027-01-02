@@ -6,6 +6,6 @@ import { App } from './App.tsx';
 describe('App', () => {
   it('renders the starting heading', () => {
     render(<App />);
-    expect(screen.getByRole('heading', { name: /github explorer/iu })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /GITHUB:\/\/EXPLORER/iu })).toBeInTheDocument();
   });
 });

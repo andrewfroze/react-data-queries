@@ -9,9 +9,9 @@ export const AppHeader = () => {
     <header className={styles.header}>
       <Link to="/" className={styles.brand} aria-label="GitHub Explorer home">
         <span className={styles.prompt}>{'>'}_</span>
-        <span>
+        <h1 className={styles.title}>
           GITHUB://EXPLORER<span className={styles.cursor}>_</span>
-        </span>
+        </h1>
       </Link>
       <span className={styles.status}>
         <span
