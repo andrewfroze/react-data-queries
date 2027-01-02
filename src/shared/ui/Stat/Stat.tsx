@@ -1,4 +1,4 @@
-import styles from '../UserDetailsPage.module.css';
+import styles from '@/pages/RepositoryDetailsPage/RepositoryDetailsPage.module.css';
 
 interface StatProps {
   label: string;

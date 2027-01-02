@@ -1,5 +1,5 @@
-import { ErrorMessage } from '@/shared/ui/ErrorMessage/ErrorMessage';
-import styles from '../UserDetailsPage.module.css';
+import styles from './PageMessage.module.css';
+import { ErrorMessage } from '@/shared/ui/ErrorMessage/ErrorMessage.tsx';
 
 interface PageMessageProps {
   message: string;

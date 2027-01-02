@@ -1,12 +1,12 @@
 import { useParams } from 'react-router-dom';
 import { githubApi } from '@/features/github/githubApi';
 import { PageLoader } from './components/PageLoader';
-import { PageMessage } from './components/PageMessage';
 import { getPollingInterval } from '@/shared/utils/envVariables';
 import { useAppSelector } from '@/app/store/hooks.ts';
 import { selectConnected } from '@/app/store/selectors.ts';
 import { StartPage } from '@/pages/StartPage/StartPage.tsx';
 import { UserProfile } from '@/pages/UserDetailsPage/components/UserProfile.tsx';
+import { PageMessage } from '@/shared/ui/PageMessage/PageMessage.tsx';
 
 export const UserDetailsPage = () => {
   const connected = useAppSelector(selectConnected);

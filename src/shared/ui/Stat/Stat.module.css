@@ -1,0 +1,18 @@
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px;
+  border: 1px solid var(--color-border);
+  background: rgb(5 8 7 / 45%);
+}
+
+.statValue {
+  color: var(--color-primary);
+  font-size: 21px;
+}
+
+.statLabel {
+  color: var(--color-muted);
+  font-size: 9px;
+}

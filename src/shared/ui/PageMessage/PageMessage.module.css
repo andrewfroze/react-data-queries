@@ -1,0 +1,6 @@
+.page {
+  width: 100%;
+  flex: 1;
+  padding: 28px 0 8px;
+  color: var(--color-primary);
+}

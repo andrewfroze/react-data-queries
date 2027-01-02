@@ -1,6 +1,6 @@
 import type { PublicUser } from '@/features/github/models/User';
-import { Stat } from './Stat';
 import styles from '../UserDetailsPage.module.css';
+import { Stat } from '@/shared/ui/Stat/Stat.tsx';
 
 interface UserStatsProps {
   user: PublicUser;

@@ -10,9 +10,9 @@ import { ErrorMessage } from '@/shared/ui/ErrorMessage/ErrorMessage.tsx';
 import { ResultsHeader } from '@/widgets/results-header/ResultsHeader.tsx';
 import { RepositoryList } from '@/entities/repository/ui/RepositoryList/RepositoryList.tsx';
 import { Pagination } from '@/features/github-search/ui/Pagination/Pagination.tsx';
-import { PageMessage } from '@/pages/UserDetailsPage/components/PageMessage.tsx';
 import { UserIdentity } from '@/pages/UserDetailsPage/components/UserIdentity.tsx';
 import { UserMetadata } from '@/pages/UserDetailsPage/components/UserMetadata.tsx';
+import { PageMessage } from '@/shared/ui/PageMessage/PageMessage.tsx';
 
 export const UserProfile = ({ user }: UserProfileProps) => {
   const [searchParams] = useSearchParams();
